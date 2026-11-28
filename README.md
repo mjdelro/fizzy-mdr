@@ -15,7 +15,7 @@
 
 ---
 
-**Fizzy MDR** (current release: **3.3.0**) is a customized Ghost 6 theme based on [Fizzy Theme](https://github.com/huangyuzhang/Fizzy-Theme) by Yuzhang Huang. See [DESIGN.md](./DESIGN.md) for the design system and [CHANGELOG.md](./CHANGELOG.md) for full release history.
+**Fizzy MDR** (current release: **3.3.2**) is a customized Ghost 6 theme based on [Fizzy Theme](https://github.com/huangyuzhang/Fizzy-Theme) by Yuzhang Huang. See [DESIGN.md](./DESIGN.md) for the design system and [CHANGELOG.md](./CHANGELOG.md) for full release history.
 
 ## Highlights
 

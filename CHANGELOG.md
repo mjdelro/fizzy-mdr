@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.2
+
+- Rebalance showcase vertical proportions and title hierarchy: increase lead carousel title scale (`clamp(1.34rem, 1.75vw, 1.56rem)`), optically center 1-line and 2-line lead headlines between the image and bottom metadata bar while keeping metadata aligned with the carousel controls, convert the Featured side rail to equal-height `1fr` rows (`118x84px` thumbnails, `0.98rem` titles, flush midpoint divider), and preserve compact visible tag pills on coarse pointers via `background-clip: padding-box`.
+
 ## 3.3.1
 
 - Replace the cramped `Auto` theme icon with a clean diagonally split half-light / half-dark circle (`partials/icons/sun-moon.hbs`).
