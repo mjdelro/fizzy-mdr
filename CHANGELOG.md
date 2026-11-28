@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1
+
+- Replace the cramped `Auto` theme icon with a clean diagonally split half-light / half-dark circle (`partials/icons/sun-moon.hbs`).
+
 ## 3.3.0
 
 - Upgrade `Auto` color mode to adapt offline to each reader's local sunrise and sunset (using NOAA solar declination and equation-of-time calculations from IANA timezone coordinates, UTC-offset regional estimation for unlisted zones, polar day/night handling, live sunrise/sunset boundary timers, and a `7:00 AM` to `4:00 PM` fallback with zero location prompts or third-party API requests).

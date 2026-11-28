@@ -8,7 +8,7 @@ The interface icon partials in `partials/icons/` are standardized on the Lucide 
 
 Featured star markers also use a solid `currentColor` fill.
 
-Used for: archive, home/house, link, location/map pin, search, star, tag/tags, moon, and sun. The split half-sun / half-moon auto-theme icon (`partials/icons/sun-moon.hbs`) matches the same `24x24` `currentColor` round-stroke geometry.
+Used for: archive, home/house, link, location/map pin, search, star, tag/tags, moon, and sun. The diagonally split half-light / half-dark circle auto-theme icon (`partials/icons/sun-moon.hbs`) matches the same `24x24` `currentColor` geometry.
 
 Source: https://lucide.dev/
 License: https://lucide.dev/license
