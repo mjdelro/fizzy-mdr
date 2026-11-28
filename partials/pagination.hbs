@@ -1,4 +1,5 @@
-<nav class="buttons has-addons is-centered" aria-label="Pagination">
+{{#match pages ">" 1}}
+<nav class="buttons has-addons is-centered pagination-nav" aria-label="Pagination">
     {{#if prev}}
         <a href="{{page_url 1}}" class="button" title="{{t "First Page"}}" aria-label="{{t "First Page"}}">«</a>
         <a href="{{page_url prev}}" class="button" title="{{t "Previous Page"}}" aria-label="{{t "Previous Page"}}">‹</a>
@@ -9,3 +10,4 @@
         <a href="{{page_url pages}}" class="button" title="{{t "Last Page"}}" aria-label="{{t "Last Page"}}">»</a>
     {{/if}}
 </nav>
+{{/match}}

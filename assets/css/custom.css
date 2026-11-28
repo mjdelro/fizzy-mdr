@@ -672,8 +672,8 @@ html[data-theme="dark"] {
   stroke-width: 1.9;
 }
 
-html[data-theme-pref="auto"] .theme-icon-clock,
-html:not([data-theme-pref]) .theme-icon-clock {
+html[data-theme-pref="auto"] .theme-icon-sun-moon,
+html:not([data-theme-pref]) .theme-icon-sun-moon {
   display: block;
 }
 
@@ -1135,11 +1135,11 @@ html[data-theme="dark"] .post-wrap .post-content a.kg-file-card-container {
 }
 
 .archive-featured-marker {
-  color: var(--main-color);
+  color: var(--accent-readable);
 }
 
-.aside-tag-list {
-  background-image: url("../images/dark-cover.jpg");
+section:has(> .container:empty) {
+  display: none;
 }
 
 .post-card-placeholder {
@@ -1645,6 +1645,15 @@ html[data-theme="dark"] .post-wrap .post-content a.kg-file-card-container {
     min-height: 44px;
     justify-content: center;
     padding-inline: 0.65rem;
+  }
+
+  .pagination-nav .button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .aside .card-frame .nav-label {
+    display: block;
   }
 }
 

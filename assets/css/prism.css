@@ -38,7 +38,7 @@ code[class*="language-"],
 pre[class*="language-"] {
 	color: var(--prism-fg);
 	background: none;
-	font-family: var(--font-mono, "Intel One Mono", "Atkinson Hyperlegible Mono", "SFMono-Regular", Consolas, monospace);
+	font-family: var(--font-mono, "Intel One Mono", "SFMono-Regular", Consolas, monospace);
 	font-size: 1em;
 	text-align: left;
 	white-space: pre;
@@ -211,6 +211,12 @@ div.code-toolbar:hover > .toolbar {
    IE11 and old Edge versions don't support :focus-within. */
 div.code-toolbar:focus-within > .toolbar {
 	opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+	div.code-toolbar > .toolbar {
+		opacity: 1;
+	}
 }
 
 div.code-toolbar > .toolbar > .toolbar-item {

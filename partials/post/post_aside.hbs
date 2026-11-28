@@ -18,26 +18,30 @@
                 {{/next_post}}
 
                 {{#if primary_tag}}
-                    {{#get "posts" filter="tags:{{primary_tag.slug}}+id:-{{id}}" limit="3" as |related_posts|}}
-                        {{#if related_posts}}
+                    {{#get "posts" filter="tags:{{primary_tag.slug}}" limit="4" fields="id,title,url" as |tag_posts tag_pages|}}
+                        {{#match tag_pages.total ">" 1}}
                             <div class="column aside-column aside-related is-full-tablet">
-                                <article class="box tag-list is-vpadding-2 has-text-centered has-text-light aside-tag-list">
+                                <article class="box tag-list is-vpadding-2 has-text-centered aside-tag-list">
                                     <header class="tag-list-header">
-                                        <small class="tag-list-header-topic">{{t "TOPIC"}}</small>
-                                        {{#../primary_tag}}<h3 class="title is-4 has-text-light"><a class="has-text-light" href="{{url}}" title="See all posts from {{name}}">{{name}}</a></h3>{{/../primary_tag}}
+                                        <small class="tag-list-header-topic is-ui-font">{{t "TOPIC"}}</small>
+                                        {{#../primary_tag}}<h3 class="title is-4 is-ui-font"><a href="{{url}}">{{name}}</a></h3>{{/../primary_tag}}
                                     </header>
                                     <div class="is-divider only-margin-top-1"></div>
                                     <div class="tag-list-content">
                                         <ul>
-                                            {{#foreach related_posts}}<li class="has-text-light"><a href="{{url}}">{{title}}</a></li>{{/foreach}}
+                                            {{#foreach tag_posts}}
+                                                {{#match id "!=" ../../id}}
+                                                    <li><a href="{{url}}">{{title}}</a></li>
+                                                {{/match}}
+                                            {{/foreach}}
                                         </ul>
                                     </div>
-                                    <footer class="tag-list-footer">
-                                        <a href="{{#../primary_tag}}{{url}}{{/../primary_tag}}"><span>{{plural meta.pagination.total empty=(t "No posts") singular=(t "1 post") plural=(t "See all % posts")}} →</span></a>
+                                    <footer class="tag-list-footer is-ui-font">
+                                        <a href="{{#../primary_tag}}{{url}}{{/../primary_tag}}"><span>{{plural tag_pages.total empty=(t "No posts") singular=(t "1 post") plural=(t "See all % posts")}} →</span></a>
                                     </footer>
                                 </article>
                             </div>
-                        {{/if}}
+                        {{/match}}
                     {{/get}}
                 {{/if}}
             </div>

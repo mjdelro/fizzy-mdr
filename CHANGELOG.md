@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.3.0
+
+- Upgrade `Auto` color mode to adapt offline to each reader's local sunrise and sunset (using NOAA solar declination and equation-of-time calculations from IANA timezone coordinates, UTC-offset regional estimation for unlisted zones, polar day/night handling, live sunrise/sunset boundary timers, and a `7:00 AM` to `4:00 PM` fallback with zero location prompts or third-party API requests).
+- Replace the theme picker's clock icon with a split half-sun / half-moon icon (`partials/icons/sun-moon.hbs`).
+- Fix broken `"No posts →"` count in the post-footer related-posts card (`partials/post/post_aside.hbs`), trim related-posts and featured-archive `{{#get}}` payloads (`fields="id,title,url"`), and guard empty intro markup on `custom-featured-posts-archive.hbs`.
+- Remove the `85.8 KB` generic upstream stock wallpaper (`assets/images/dark-cover.jpg`, reducing `assets/images/` by 99%) and restyle `.aside-tag-list` with Warm Paper / Warm Coal card tokens and WCAG AA dark-mode hover contrast.
+- Load `toc.js` dynamically on demand only when a post has `h2` or `h3` headings, removing `partials/post/post_toc.hbs`.
+- Remove the dead self-referencing `#post-count` anchor on `tag.hbs`, suppress single-page `1 / 1` pagination noise (`partials/pagination.hbs`), expand coarse-pointer pagination buttons to `44x44px`, reveal Previous/Next post labels and Prism code toolbars on keyboard/touch devices, and add a universal high-contrast `:focus-visible` base rule.
+
 ## 3.2.0
 
 - Set default color mode based on the viewer's local time (`7:00 AM` to `4:00 PM` light mode, dark mode outside those hours) and automatically transition open tabs at the `7:00 AM` / `4:00 PM` boundaries.

@@ -448,6 +448,23 @@
     }
   }
 
+  function setupToc() {
+    const containers = [document.getElementById("toc"), document.getElementById("toc-img")].filter(Boolean);
+    if (!containers.length) return;
+
+    const content = document.querySelector(".post-content");
+    const tocJs = document.body?.dataset.tocJs;
+    if (!content || !tocJs || !content.querySelector("h2, h3")) {
+      containers.forEach((container) => { container.hidden = true; });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = tocJs;
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+
   function setupPrism() {
     const prismCss = document.body?.dataset.prismCss;
     const prismJs = document.body?.dataset.prismJs;
@@ -622,14 +639,19 @@
       return "auto";
     };
 
-    const resolveAutoTheme = (now = new Date()) => {
-      const hour = now.getHours();
-      return hour >= 7 && hour < 16 ? "light" : "dark";
+    const getSunWindow = (now = new Date()) => {
+      if (typeof window.__fizzySunWindow === "function") {
+        return window.__fizzySunWindow(now);
+      }
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      const sunrise = new Date(y, m, d, 7, 0, 0, 0);
+      const sunset = new Date(y, m, d, 16, 0, 0, 0);
+      return { sunrise, sunset, isDay: now >= sunrise && now < sunset };
     };
 
     const resolveTheme = (pref) => {
       if (pref === "light" || pref === "dark") return pref;
-      return resolveAutoTheme();
+      return getSunWindow().isDay ? "light" : "dark";
     };
 
     const nextPref = (pref) => {
@@ -656,15 +678,17 @@
       if (pref !== "auto") return;
 
       const now = new Date();
-      const next = new Date(now);
-      const hour = now.getHours();
-      if (hour < 7) {
-        next.setHours(7, 0, 0, 0);
-      } else if (hour < 16) {
-        next.setHours(16, 0, 0, 0);
+      const today = getSunWindow(now);
+      let next = null;
+
+      if (today.sunrise && now < today.sunrise) {
+        next = today.sunrise;
+      } else if (today.sunset && now < today.sunset) {
+        next = today.sunset;
       } else {
-        next.setDate(next.getDate() + 1);
-        next.setHours(7, 0, 0, 0);
+        const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12, 0, 0, 0);
+        const tomorrow = getSunWindow(tomorrowDate);
+        next = tomorrow.sunrise || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
       }
 
       const delay = Math.max(1000, next.getTime() - now.getTime() + 250);
@@ -758,6 +782,7 @@
     setupCaptionBreaks();
     setupTranslations();
     setupLightbox();
+    setupToc();
     setupPrism();
     setupMath();
     setupGhostSearchStyling();
