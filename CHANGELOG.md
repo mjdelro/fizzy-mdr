@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.3
+
+- Prevent currency dollar amounts in prose (such as `"paid $45 and $12"`) from triggering on-demand KaTeX downloads or being parsed as inline LaTeX math, while preserving `$$...$$`, `\[...\]`, `\(...\)`, and Pandoc-style `$...$` math rendering.
+- Gate `data-toc-js`, `data-prism-*`, and `data-katex` under `{{#is "post, page"}}` in `default.hbs` so Ghost Pages assigned `custom-post-with-TOC` or `custom-full-width` templates load `toc.js`, syntax highlighting, and math on demand.
+- Account for post-midnight high-latitude summer sunsets in `getSunWindow()` (`default.hbs`) so minutes between `00:00` and a past-midnight sunset stay in light mode and schedule the exact sunset transition.
+- Surface Ghost Admin API HTTP error response bodies during theme activation (`PUT`) in `.github/workflows/deploy-theme.yml`.
+
 ## 3.3.2
 
 - Rebalance showcase vertical proportions and title hierarchy: increase lead carousel title scale (`clamp(1.34rem, 1.75vw, 1.56rem)`), optically center 1-line and 2-line lead headlines between the image and bottom metadata bar while keeping metadata aligned with the carousel controls, convert the Featured side rail to equal-height `1fr` rows (`118x84px` thumbnails, `0.98rem` titles, flush midpoint divider), and preserve compact visible tag pills on coarse pointers via `background-clip: padding-box`.

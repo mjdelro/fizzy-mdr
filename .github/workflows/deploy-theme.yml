@@ -100,6 +100,10 @@ jobs:
           if not uploaded.get("active"):
               act_headers = {k: v for k, v in headers.items() if k != "Content-Type"}
               act_req = urllib.request.Request(f"{api_url}/ghost/api/admin/themes/{uploaded['name']}/activate/", headers=act_headers, method="PUT")
-              with urllib.request.urlopen(act_req, timeout=30) as resp:
-                  print(f"Activated theme: {uploaded['name']}")
+              try:
+                  with urllib.request.urlopen(act_req, timeout=30) as resp:
+                      print(f"Activated theme: {uploaded['name']}")
+              except urllib.error.HTTPError as exc:
+                  snippet = exc.read().decode("utf-8", errors="replace")[:400]
+                  raise RuntimeError(f"HTTP {exc.code} from {exc.url}: {snippet}") from exc
           PY

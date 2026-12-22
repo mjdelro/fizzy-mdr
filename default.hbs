@@ -54,6 +54,24 @@
                 return [lat, lon];
             }
 
+            function computeSolarDay(y, m, d, coords) {
+                var doy = Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000);
+                var g = (2 * Math.PI / 365) * (doy - 1);
+                var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+                var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+                var latR = coords[0] * RAD;
+                var cosH = (Math.cos(90.833 * RAD) / (Math.cos(latR) * Math.cos(decl))) - Math.tan(latR) * Math.tan(decl);
+                if (cosH > 1) return { sunrise: null, sunset: null, polar: "night" };
+                if (cosH < -1) return { sunrise: null, sunset: null, polar: "day" };
+                var ha = Math.acos(cosH) / RAD;
+                var baseUtc = Date.UTC(y, m, d, 0, 0, 0);
+                return {
+                    sunrise: new Date(baseUtc + Math.round(720 - 4 * (coords[1] + ha) - eq) * 60000),
+                    sunset: new Date(baseUtc + Math.round(720 - 4 * (coords[1] - ha) - eq) * 60000),
+                    polar: null
+                };
+            }
+
             function getSunWindow(now) {
                 var date = now || new Date();
                 var y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
@@ -63,19 +81,13 @@
                 } catch (e) {}
                 var coords = resolveCoords(tz, date);
                 if (coords) {
-                    var doy = Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 86400000);
-                    var g = (2 * Math.PI / 365) * (doy - 1);
-                    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-                    var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-                    var latR = coords[0] * RAD;
-                    var cosH = (Math.cos(90.833 * RAD) / (Math.cos(latR) * Math.cos(decl))) - Math.tan(latR) * Math.tan(decl);
-                    if (cosH > 1) return { sunrise: null, sunset: null, isDay: false };
-                    if (cosH < -1) return { sunrise: null, sunset: null, isDay: true };
-                    var ha = Math.acos(cosH) / RAD;
-                    var baseUtc = Date.UTC(y, m, d, 0, 0, 0);
-                    var sunrise = new Date(baseUtc + Math.round(720 - 4 * (coords[1] + ha) - eq) * 60000);
-                    var sunset = new Date(baseUtc + Math.round(720 - 4 * (coords[1] - ha) - eq) * 60000);
-                    return { sunrise: sunrise, sunset: sunset, isDay: date >= sunrise && date < sunset };
+                    var today = computeSolarDay(y, m, d, coords);
+                    if (today.polar) return { sunrise: null, sunset: null, isDay: today.polar === "day" };
+                    var prev = computeSolarDay(y, m, d - 1, coords);
+                    if (prev.sunset && date < prev.sunset) {
+                        return { sunrise: prev.sunrise, sunset: prev.sunset, isDay: true };
+                    }
+                    return { sunrise: today.sunrise, sunset: today.sunset, isDay: date >= today.sunrise && date < today.sunset };
                 }
                 var fallbackRise = new Date(y, m, d, 7, 0, 0, 0);
                 var fallbackSet = new Date(y, m, d, 16, 0, 0, 0);
@@ -124,7 +136,7 @@
     </style>
     {{/if}}
 </head>
-<body class="{{body_class}} has-background-light-line" data-line-numbers="{{@custom.line_numbers}}" data-search-style-url="{{asset 'css/search.css'}}"{{#is "post, page"}} data-fslightbox-js="{{asset 'js/fslightbox.js'}}"{{/is}}{{#is "post"}} data-toc-js="{{asset 'js/toc.js'}}" data-prism-css="{{asset 'css/prism.css'}}" data-prism-js="{{asset 'js/prism.js'}}" data-katex="true"{{/is}}>
+<body class="{{body_class}} has-background-light-line" data-line-numbers="{{@custom.line_numbers}}" data-search-style-url="{{asset 'css/search.css'}}"{{#is "post, page"}} data-fslightbox-js="{{asset 'js/fslightbox.js'}}" data-toc-js="{{asset 'js/toc.js'}}" data-prism-css="{{asset 'css/prism.css'}}" data-prism-js="{{asset 'js/prism.js'}}" data-katex="true"{{/is}}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     {{> "header"}}
     <main id="main-content" tabindex="-1">

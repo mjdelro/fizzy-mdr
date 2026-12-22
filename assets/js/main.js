@@ -494,6 +494,9 @@
     const content = document.querySelector(".post-content");
     if (!content) return;
 
+    const inlineMathRe = /(?<!\\|\$)\$(?!\$|\s)((?:\\.|[^\\\n$])*?(?<!\s|\\))\$(?!\d|\$)/g;
+    const blockOrTexRe = /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)/;
+
     const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         return node.parentElement?.closest("pre, code, script, style, textarea, noscript")
@@ -502,13 +505,16 @@
       }
     });
 
+    const inlineNodes = [];
     let hasMath = false;
     let current;
     while ((current = walker.nextNode())) {
       const text = current.nodeValue || "";
-      if (text.includes("$$") || (text.indexOf("$") !== -1 && text.indexOf("$", text.indexOf("$") + 1) !== -1)) {
+      if (blockOrTexRe.test(text)) hasMath = true;
+      inlineMathRe.lastIndex = 0;
+      if (inlineMathRe.test(text)) {
         hasMath = true;
-        break;
+        inlineNodes.push(current);
       }
     }
     if (!hasMath) return;
@@ -542,10 +548,15 @@
           "sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz",
           () => {
             if (typeof window.renderMathInElement === "function") {
+              inlineNodes.forEach((node) => {
+                inlineMathRe.lastIndex = 0;
+                node.nodeValue = (node.nodeValue || "").replace(inlineMathRe, "\\($1\\)");
+              });
               window.renderMathInElement(content, {
                 delimiters: [
                   { left: "$$", right: "$$", display: true },
-                  { left: "$", right: "$", display: false }
+                  { left: "\\[", right: "\\]", display: true },
+                  { left: "\\(", right: "\\)", display: false }
                 ]
               });
             }
